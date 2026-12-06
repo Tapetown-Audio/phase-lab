@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase, Bleed &amp; Comb-Filter Lab | Tapetown Studio</title>
+<meta name="description" content="Free browser-local multi-mic phase alignment and comb-filter tool. Measure sample lag and polarity on WAV pairs or model 2D mic spacing and 3:1 bleed.">
+<link rel="canonical" href="https://phase.tapetownstudio.com/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tapetown Studio">
+<meta property="og:title" content="Phase, Bleed &amp; Comb-Filter Lab">
+<meta property="og:description" content="Measure sample delay and polarity between two local WAV files, or model 2D mic distance, 3:1 bleed ratios, and comb-filter notches in your browser. Zero uploads, MIT open source.">
+<meta property="og:url" content="https://phase.tapetownstudio.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Phase, Bleed &amp; Comb-Filter Lab | Tapetown Studio">
+<meta name="twitter:description" content="Free browser-local WAV phase alignment (GCC-PHAT) and 2D mic bleed / comb-filter workbench. Zero uploads, zero accounts.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hanken-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.tapetownstudio.com/#organization",
+      "name": "Tapetown Studio",
+      "alternateName": ["Tapetown", "TapeTown"],
+      "url": "https://www.tapetownstudio.com/",
+      "logo": "https://static.wixstatic.com/media/e386b1_4312bd4026a142abb2116891d058d692~mv2.png",
+      "description": "Independent mixing, mastering, and live recording studio in Denmark with a mix studio in central Aarhus (open and operating), a recording studio on Djursland, and The Reserve at Friland on Djursland inside Mols Bjerge National Park opening in 2027.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Aarhus",
+        "addressCountry": "DK"
+      },
+      "sameAs": [
+        "https://www.youtube.com/@Tapetown",
+        "https://www.instagram.com/_tapetown_/",
+        "https://www.facebook.com/Tapetown/",
+        "https://www.discogs.com/label/1115952-Tapetown-Studio",
+        "https://www.wikidata.org/wiki/Q141609879",
+        "https://musicbrainz.org/place/3ca874cb-f20a-45b9-a1b9-62f84a5beb29"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.tapetownstudio.com/#rasmus-bredvig",
+      "name": "Rasmus Bredvig",
+      "jobTitle": "Producer and mixing engineer",
+      "url": "https://www.tapetownstudio.com/rasmus-bredvig",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "ORCID",
+        "value": "0009-0009-3449-3097",
+        "url": "https://orcid.org/0009-0009-3449-3097"
+      },
+      "sameAs": [
+        "https://orcid.org/0009-0009-3449-3097"
+      ],
+      "worksFor": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.tapetownstudio.com/#gustav-scheel",
+      "name": "Gustav Scheel",
+      "jobTitle": "Mixing and mastering engineer",
+      "url": "https://www.tapetownstudio.com/gustav-scheel",
+      "worksFor": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://phase.tapetownstudio.com/#app",
+      "name": "Phase, Bleed & Comb-Filter Lab",
+      "alternateName": "phase-lab",
+      "url": "https://phase.tapetownstudio.com/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "browserRequirements": "Requires a modern browser with File API, SVG, and Web Audio API support",
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/license/mit",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free browser-local multi-mic phase alignment and comb-filter workbench. Measure fractional sample lag and polarity on local WAV pairs using band-limited Welch GCC-PHAT, or model 2D mic spacing, 3:1 bleed ratios, and comb-filter notches with zero file uploads.",
+      "featureList": [
+        "Browser-local WAV delay and polarity analysis (16/24/32-bit PCM and 32/64-bit IEEE float)",
+        "Zero-phase bandpass instrument presets for Snare, Kick, Bass DI/Amp, Guitar, Room, and Full Range",
+        "Energy-weighted Welch regularized GCC-PHAT with parabolic sub-sample interpolation",
+        "Honest low-confidence detection and peak-to-sidelobe ratio (PSR) reporting",
+        "Live Web Audio A/B auditioning across Raw Sum, Polarity Flip Only, Sample-Aligned Sum, and Track Solos",
+        "Interactive 2D mic bleed and 3:1 rule room stage with draggable source and microphones",
+        "20 Hz to 20 kHz comb-filter response curves for 0 deg and 180 deg polarity",
+        "Audible pink-noise comb-filter preview and copyable plain-text phase report"
+      ],
+      "publisher": { "@id": "https://www.tapetownstudio.com/#organization" },
+      "author": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://phase.tapetownstudio.com/#source",
+      "name": "@tapetown-audio/phase-lab",
+      "codeRepository": "https://github.com/Tapetown-Audio/phase-lab",
+      "programmingLanguage": "JavaScript",
+      "runtimePlatform": "Web Browser / Node.js 18+",
+      "license": "https://opensource.org/license/mit",
+      "description": "Zero-dependency ESM DSP and acoustics engine for multi-mic studio phase alignment, 2D mic-placement bleed geometry, and comb-filter modeling.",
+      "author": { "@id": "https://www.tapetownstudio.com/#organization" },
+      "creator": [
+        { "@id": "https://www.tapetownstudio.com/#rasmus-bredvig" },
+        { "@id": "https://www.tapetownstudio.com/#gustav-scheel" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://phase.tapetownstudio.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between polarity and phase?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Polarity is an instantaneous electrical flip (0 deg or 180 deg) that inverts positive and negative voltage across every frequency at once with zero time delay. Phase is frequency-dependent and comes from a time delay between two microphones, where one fixed delay shifts each frequency by a different angle and creates comb-filter peaks and notches."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my WAV files uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All WAV header parsing, zero-phase bandpass filtering, GCC-PHAT correlation, and Web Audio playback run locally inside your browser. Audio files never leave your computer, and the site loads no tracking cookies or analytics scripts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do I need an instrument preset instead of broadband correlation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On real drum and band recordings, loud high-frequency bleed such as hi-hats and cymbals arrives at a completely different delay than the drum shell. Bandpass presets (such as Snare 120-1000 Hz or Kick 35-400 Hz) strip out-of-band cymbal wash and sub rumble without adding filter phase shift so the detector locks onto the instrument itself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does static sample delay fix every phase issue?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Static nudging fixes a single flat time offset and polarity flip. Speaker cabinets, amp crossovers, EQ curves, and resonant drum heads rotate phase unevenly by frequency, and moving sources change path distance continuously. Always audition raw vs aligned in the context of the full mix."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the 3:1 rule sometimes still comb filter in a mix?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In open air, tripling distance drops bleed by about 9.5 dB, which keeps comb ripple mild. In a live room, wall reflections raise the bleed floor, and turning up a distant room mic fader or compressing it hard brings its loudness back toward the close mic, restoring deep notches."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">skip to the content</a>
+<div class="page">
+<div class="wrap">
+
+<header class="site-head">
+  <div>
+    <a class="site-name" href="/">phase-lab</a>
+    <div class="tagline">multi-mic bleed, comb-filter geometry, and local wav phase alignment</div>
+  </div>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#content">tool</a>
+    <a href="#guide">guide</a>
+    <a href="#faq">faq</a>
+    <a href="https://github.com/Tapetown-Audio/phase-lab">github</a>
+  </nav>
+</header>
+
+<main id="content">
+<section class="block lead" aria-labelledby="tool-heading">
+  <h1 class="intro" id="tool-heading">Phase, Bleed &amp; Comb-Filter Lab</h1>
+  <p class="sub-intro">Measure sample delay and polarity between two local WAV files, or model 2D mic distance, 3:1 bleed ratios, and comb-filter notches in your browser. Zero uploads, zero accounts, MIT open source.</p>
+
+  <div class="mode-bar" role="group" aria-label="Workbench mode">
+    <span class="controls-label">mode</span>
+    <button type="button" class="mode-btn" id="tab-wav" data-mode="wav" aria-pressed="true">Real WAV Check</button>
+    <button type="button" class="mode-btn" id="tab-stage" data-mode="stage" aria-pressed="false">2D Mic &amp; Comb Lab</button>
+  </div>
+
+  <!-- MODE 1: REAL WAV PHASE & DELAY CHECK -->
+  <div id="panel-wav">
+    <div class="controls-row" role="group" aria-label="Bandpass analysis preset">
+      <span class="controls-label">preset</span>
+      <button type="button" class="preset-btn" data-preset="snare" aria-pressed="true">Snare</button>
+      <button type="button" class="preset-btn" data-preset="kick" aria-pressed="false">Kick</button>
+      <button type="button" class="preset-btn" data-preset="bass" aria-pressed="false">Bass DI/Amp</button>
+      <button type="button" class="preset-btn" data-preset="guitar" aria-pressed="false">Guitar</button>
+      <button type="button" class="preset-btn" data-preset="room" aria-pressed="false">Room</button>
+      <button type="button" class="preset-btn" data-preset="full" aria-pressed="false">Full</button>
+      <span class="band-tag num" id="preset-band-label">120-1000 Hz / +/-25 ms</span>
+    </div>
+
+    <div class="wav-grid">
+      <div class="track-box" id="drop-a" tabindex="0" role="button" aria-label="Select or drop Track A reference WAV file">
+        <div class="track-box-head">
+          <span class="track-tag">Track A (Reference)</span>
+          <span class="track-state" id="state-a">empty</span>
+        </div>
+        <div class="track-name" id="name-a">Drop WAV or click to select</div>
+        <div class="track-meta" id="meta-a">e.g. Snare Top, Kick In, Bass DI, Close Mic</div>
+        <input type="file" id="input-a" accept=".wav,.bwf,audio/wav,audio/x-wav" hidden>
+      </div>
+
+      <div class="track-box" id="drop-b" tabindex="0" role="button" aria-label="Select or drop Track B target WAV file">
+        <div class="track-box-head">
+          <span class="track-tag">Track B (Target)</span>
+          <span class="track-state" id="state-b">empty</span>
+        </div>
+        <div class="track-name" id="name-b">Drop WAV or click to select</div>
+        <div class="track-meta" id="meta-b">e.g. Snare Bottom, Kick Out, Amp Mic, Room Mic</div>
+        <input type="file" id="input-b" accept=".wav,.bwf,audio/wav,audio/x-wav" hidden>
+      </div>
+    </div>
+
+    <div class="action-strip">
+      <button type="button" class="btn btn-primary btn-plain" id="load-demo-btn">Load built-in synthetic Snare Top/Bottom demo</button>
+      <button type="button" class="btn" id="swap-tracks-btn" disabled>Swap A / B</button>
+      <button type="button" class="btn" id="clear-wav-btn" disabled>Clear</button>
+    </div>
+
+    <p class="privacy-note">Runs 100% locally in your browser via windowed PCM reads (16/24/32-bit PCM and 32/64-bit IEEE float, up to 30 s window). Audio never leaves your computer.</p>
+
+    <div class="notice-box sev-fail" id="wav-error" hidden role="alert">
+      <div class="notice-title">Unable to analyze WAV pair</div>
+      <p id="wav-error-text"></p>
+    </div>
+
+    <div id="wav-results" class="sub-block" hidden aria-live="polite">
+      <div class="label-row">
+        <h2 class="label-h">readout</h2>
+        <div class="action-strip">
+          <span class="badge" id="res-confidence-badge">CONFIDENCE: HIGH</span>
+          <button type="button" class="btn" id="copy-report-btn">Copy report</button>
+        </div>
+      </div>
+
+      <div class="notice-box sev-warn" id="res-warning-box" hidden style="margin-top:0;margin-bottom:14px;">
+        <div class="notice-title" id="res-warning-title">Warning</div>
+        <p id="res-warning-text"></p>
+      </div>
+
+      <div class="readout-sheet">
+        <div class="readout-row">
+          <div class="readout-key">Lag</div>
+          <div class="readout-val">
+            <span class="readout-primary num" id="res-lag">--</span>
+            <span class="muted num" id="res-time">--</span>
+            <span class="muted num" id="res-dist">--</span>
+          </div>
+        </div>
+        <div class="readout-row">
+          <div class="readout-key">DAW Nudge</div>
+          <div class="readout-val">
+            <span class="bright" id="res-nudge">--</span>
+          </div>
+        </div>
+        <div class="readout-row">
+          <div class="readout-key">Polarity</div>
+          <div class="readout-val">
+            <span class="readout-primary" id="res-polarity">--</span>
+            <span class="num" id="res-gain">--</span>
+          </div>
+        </div>
+        <div class="readout-row">
+          <div class="readout-key">Correlation</div>
+          <div class="readout-val">
+            <span class="num" id="res-corr-raw">--</span>
+            <span class="num" id="res-corr-aligned">--</span>
+            <span class="muted num" id="res-psr">--</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="audition-bar" role="group" aria-label="Web Audio A/B audition">
+        <span class="controls-label">audition</span>
+        <button type="button" class="btn btn-primary" id="audition-play-btn">Play Loop</button>
+        <button type="button" class="seg-btn" data-audition="raw" aria-pressed="true">Raw Sum</button>
+        <button type="button" class="seg-btn" data-audition="flip" aria-pressed="false">Polarity Flip Only</button>
+        <button type="button" class="seg-btn" data-audition="aligned" aria-pressed="false">Sample-Aligned Sum</button>
+        <button type="button" class="seg-btn" data-audition="soloA" aria-pressed="false">Track A Solo</button>
+        <button type="button" class="seg-btn" data-audition="soloB" aria-pressed="false">Track B Solo</button>
+        <div class="audition-meta" id="audition-status">Stopped. Shared peak normalization prevents clipping while preserving true sum gain differences across modes.</div>
+      </div>
+
+      <div class="sub-block">
+        <div class="chart-head">
+          <div class="controls-row" style="margin-bottom:0" role="group" aria-label="Plot view">
+            <span class="controls-label">plot</span>
+            <button type="button" class="seg-btn" id="plot-tab-corr" data-plot="corr" aria-pressed="true">Correlation (GCC-PHAT / NCC)</button>
+            <button type="button" class="seg-btn" id="plot-tab-comb" data-plot="comb" aria-pressed="false">Implied Comb Response</button>
+          </div>
+          <div class="chart-legend" id="wav-chart-legend">
+            <span class="legend-item"><span class="swatch"></span> GCC-PHAT (normalized)</span>
+            <span class="legend-item"><span class="swatch swatch-dashed"></span> NCC (in-band)</span>
+          </div>
+        </div>
+        <div class="svg-frame">
+          <svg id="wav-chart-svg" viewBox="0 0 780 260" role="img" aria-label="Phase cross-correlation and implied comb-filter response plot"></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODE 2: 2D MIC BLEED & COMB-FILTER LAB -->
+  <div id="panel-stage" hidden>
+    <div class="stage-controls">
+      <div class="controls-row" style="margin-bottom:0" role="group" aria-label="2D stage presets">
+        <span class="controls-label">preset</span>
+        <button type="button" class="preset-btn" data-stage-preset="snare" aria-pressed="false">Snare Top/Bottom</button>
+        <button type="button" class="preset-btn" data-stage-preset="kick" aria-pressed="false">Kick In/Out</button>
+        <button type="button" class="preset-btn" data-stage-preset="guitarRoom" aria-pressed="false">Guitar Close + Room</button>
+        <button type="button" class="preset-btn" data-stage-preset="acoustic31" aria-pressed="true">Two Acoustic Guitars 3:1</button>
+      </div>
+
+      <div class="stage-param-bar">
+        <div class="param-group" role="group" aria-label="M2 polarity">
+          <label>M2 Polarity</label>
+          <button type="button" class="seg-btn" data-stage-pol="1" aria-pressed="true">0&deg;</button>
+          <button type="button" class="seg-btn" data-stage-pol="-1" aria-pressed="false">180&deg;</button>
+        </div>
+
+        <div class="param-group" role="group" aria-label="Sample rate">
+          <label>Rate</label>
+          <button type="button" class="seg-btn" data-stage-sr="44100" aria-pressed="false">44.1k</button>
+          <button type="button" class="seg-btn" data-stage-sr="48000" aria-pressed="true">48k</button>
+          <button type="button" class="seg-btn" data-stage-sr="88200" aria-pressed="false">88.2k</button>
+          <button type="button" class="seg-btn" data-stage-sr="96000" aria-pressed="false">96k</button>
+        </div>
+
+        <div class="param-group" role="group" aria-label="Stage scale">
+          <label>Grid</label>
+          <button type="button" class="seg-btn" data-stage-span="1.0" aria-pressed="false">1 m</button>
+          <button type="button" class="seg-btn" data-stage-span="2.5" aria-pressed="true">2.5 m</button>
+          <button type="button" class="seg-btn" data-stage-span="5.0" aria-pressed="false">5 m</button>
+        </div>
+
+        <div class="param-group">
+          <label for="temp-slider">Temp</label>
+          <input type="range" id="temp-slider" min="10" max="35" step="1" value="20">
+          <span class="num bright" id="temp-readout">20&deg;C (343.4 m/s)</span>
+        </div>
+
+        <div class="param-group" role="group" aria-label="Bleed level model">
+          <label>Level</label>
+          <button type="button" class="seg-btn" data-stage-invsq="true" aria-pressed="true">Inverse-Square</button>
+          <button type="button" class="seg-btn" data-stage-invsq="false" aria-pressed="false">Equal Fader (0 dB)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-head">
+      <span class="label-h" style="margin-bottom:0">2D room stage (drag S, M1, or M2)</span>
+      <div class="chart-legend">
+        <span class="legend-item">S = Source</span>
+        <span class="legend-item">M1 = Reference Mic</span>
+        <span class="legend-item">M2 = Second Mic</span>
+        <span class="legend-item"><span class="swatch swatch-pass"></span> 3:1 radius around M1</span>
+      </div>
+    </div>
+
+    <div class="svg-frame">
+      <svg id="stage-svg" class="stage-svg" viewBox="0 0 780 340" role="application" aria-label="Interactive 2D microphone placement stage. Drag source S, reference mic M1, or second mic M2."></svg>
+    </div>
+
+    <div class="audition-bar" role="group" aria-label="Pink noise comb preview">
+      <span class="controls-label">comb preview</span>
+      <button type="button" class="btn" id="pink-play-btn">Play Pink Noise</button>
+      <button type="button" class="seg-btn" data-pink-mode="sum" aria-pressed="true">Summed M1 + M2</button>
+      <button type="button" class="seg-btn" data-pink-mode="dry" aria-pressed="false">Dry M1 Only</button>
+      <span class="small muted" id="pink-status">Muted by default. Drag M2 or toggle 0&deg;/180&deg; while playing to hear notches move.</span>
+    </div>
+
+    <div class="sub-block">
+      <div class="label-row">
+        <h2 class="label-h">stage geometry &amp; comb readout</h2>
+        <span class="badge" id="stage-3to1-badge">3:1 RULE: PASS</span>
+      </div>
+
+      <div class="readout-sheet">
+        <div class="readout-row">
+          <div class="readout-key">Path Delta</div>
+          <div class="readout-val">
+            <span class="readout-primary num" id="stage-delta">--</span>
+            <span class="muted num" id="stage-dists">--</span>
+          </div>
+        </div>
+        <div class="readout-row">
+          <div class="readout-key">Arrival Delay</div>
+          <div class="readout-val">
+            <span class="readout-primary num" id="stage-delay-ms">--</span>
+            <span class="bright num" id="stage-delay-samp">--</span>
+            <span class="muted xs num" id="stage-rates-strip">--</span>
+          </div>
+        </div>
+        <div class="readout-row">
+          <div class="readout-key">3:1 Rule Ratio</div>
+          <div class="readout-val">
+            <span class="readout-primary num" id="stage-ratio">--</span>
+            <span class="muted num" id="stage-spacing">--</span>
+          </div>
+        </div>
+        <div class="readout-row">
+          <div class="readout-key">First Notch</div>
+          <div class="readout-val">
+            <span class="readout-primary num" id="stage-first-notch">--</span>
+            <span class="muted num" id="stage-bleed-ripple">--</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-block">
+      <div class="chart-head">
+        <span class="label-h" style="margin-bottom:0">comb-filter response (20 Hz - 20 kHz)</span>
+        <div class="chart-legend" id="stage-comb-legend">
+          <span class="legend-item"><span class="swatch"></span> Active polarity</span>
+          <span class="legend-item"><span class="swatch swatch-dashed"></span> Opposite polarity</span>
+        </div>
+      </div>
+      <div class="svg-frame">
+        <svg id="stage-comb-svg" viewBox="0 0 780 260" role="img" aria-label="20 Hz to 20 kHz comb-filter frequency response plot"></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCE GUIDE -->
+<section class="block prose" id="guide">
+  <h2 class="label-h">reference guide</h2>
+  <h2>Polarity vs. Phase</h2>
+  <p><strong>Polarity</strong> is a simple electrical flip (0&deg; or 180&deg;). Flipping polarity turns positive voltage into negative voltage at every frequency at the exact same instant, with zero time delay. Two microphones on opposite sides of a snare drum (top head and bottom head) see the drumhead push air away from one capsule while pulling air toward the other, so flipping polarity on one channel immediately restores low-end body.</p>
+  <p><strong>Phase</strong> depends on time and frequency. When one microphone sits farther from a sound source than another, the sound arrives later by a fixed amount of time. Because low frequencies have long wavelengths and high frequencies have short wavelengths, a single time delay shifts every frequency by a different phase angle. A 1.0 ms delay is a 180&deg; cancellation at 500 Hz, a full 360&deg; reinforcement at 1,000 Hz, and another cancellation at 1,500 Hz.</p>
+  <p><strong>Practical takeaway:</strong> Use the polarity switch when two mics sit close together facing opposite sides of a source (or when a preamp, cable, or amp circuit inverts signal). Check sample delay when one mic is physically farther from the source than the other.</p>
+
+  <h3>Reading Comb-Filter Notches</h3>
+  <p>Summing two versions of the same sound separated by a small delay creates a repeating pattern of peaks and notches across the frequency spectrum. At 20&deg;C, sound travels at roughly 343.4 m/s (about 34.3 cm or 13.5 inches per millisecond). Given a delay <code>dt</code> in seconds between two mics at normal polarity (0&deg;):</p>
+  <div class="formula-strip">
+    <div><strong>First cancellation notch (0&deg;):</strong> <code>f1 = 1 / (2 * dt)</code></div>
+    <div><strong>All cancellation notches (0&deg;):</strong> <code>fn = (2n - 1) / (2 * dt)</code> for <code>n = 1, 2, 3, ...</code></div>
+    <div><strong>Constructive peaks (0&deg;):</strong> <code>fm = m / dt</code> for <code>m = 1, 2, 3, ...</code></div>
+    <div><strong>Inverted polarity (180&deg;):</strong> Notches and peaks swap places, and frequencies below <code>f1</code> roll off toward DC.</div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Path Difference</th>
+          <th>Delay (20&deg;C)</th>
+          <th>44.1 kHz</th>
+          <th>48 kHz</th>
+          <th>96 kHz</th>
+          <th>First 0&deg; Notch</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">10 cm (3.9 in)</td>
+          <td class="num">0.29 ms</td>
+          <td class="num">12.8 samp</td>
+          <td class="num">14.0 samp</td>
+          <td class="num">28.0 samp</td>
+          <td class="num">1,717 Hz</td>
+        </tr>
+        <tr>
+          <td class="num">34.3 cm (13.5 in)</td>
+          <td class="num">1.00 ms</td>
+          <td class="num">44.1 samp</td>
+          <td class="num">48.0 samp</td>
+          <td class="num">96.0 samp</td>
+          <td class="num">500 Hz</td>
+        </tr>
+        <tr>
+          <td class="num">68.7 cm (27.0 in)</td>
+          <td class="num">2.00 ms</td>
+          <td class="num">88.2 samp</td>
+          <td class="num">96.0 samp</td>
+          <td class="num">192.0 samp</td>
+          <td class="num">250 Hz</td>
+        </tr>
+        <tr>
+          <td class="num">1.00 m (3.3 ft)</td>
+          <td class="num">2.91 ms</td>
+          <td class="num">128.4 samp</td>
+          <td class="num">139.8 samp</td>
+          <td class="num">279.5 samp</td>
+          <td class="num">172 Hz</td>
+        </tr>
+        <tr>
+          <td class="num">3.00 m (9.8 ft)</td>
+          <td class="num">8.74 ms</td>
+          <td class="num">385.3 samp</td>
+          <td class="num">419.3 samp</td>
+          <td class="num">838.6 samp</td>
+          <td class="num">57 Hz</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin-top:12px;"><strong>Level difference controls notch depth.</strong> Two delayed signals at equal volume produce deep cancellations (theoretical total null at each notch and +6 dB boost at peaks). If the delayed bleed is 10 dB quieter than the direct mic, the notches soften to roughly +/-2.5 to 3 dB, which usually sounds much more natural.</p>
+
+  <h3>Why the 3:1 Rule Works (And Two Studio Caveats)</h3>
+  <p>When two microphones capture nearby sources in the same room, the <strong>3:1 rule</strong> keeps comb filtering mild: keep the distance between Mic 1 and Mic 2 at least three times the distance from Source 1 to Mic 1. In open air, tripling distance drops acoustic level by roughly 9.5 dB via the inverse-square law. Combined with directional mic nulls (cardioid or figure-8 aimed at adjacent instruments), bleed usually lands 10 to 15 dB below the close mic.</p>
+  <ul class="dash">
+    <li><strong>Room reflections reduce the drop:</strong> In a small or live room, reflective walls raise the bleed floor, so 3:1 in a reverberant room gives less acoustic isolation than 3:1 outdoors.</li>
+    <li><strong>Fader level and compression undo distance:</strong> If you place a room mic 4 meters back (well past 3:1) and then turn its fader up and compress it heavily until it matches the close mic's loudness, the summed amplitude ratio returns toward 1:1 and deep comb filtering returns. Toggle <code>Equal Fader (0 dB)</code> in the 2D lab above to see and hear this directly.</li>
+  </ul>
+
+  <h3>How Real-WAV Detection Works &amp; Honest Static-Delay Limits</h3>
+  <p>Raw broadband cross-correlation often fails on studio recordings because loud high-frequency bleed (hi-hats and cymbals on a snare mic) arrives at a different delay than the drum shell. <code>phase-lab</code> runs zero-phase bandpass pre-filtering, energy-weighted Welch regularized GCC-PHAT, parabolic sub-sample refinement, direct polarity comparison, and a strict confidence gate locally in your browser.</p>
+  <p>Static sample nudging is a starting point, not an automatic fix for every multi-mic recording:</p>
+  <ul class="dash">
+    <li><strong>EQ, mic voicings, and speaker cabinets rotate phase unevenly by frequency:</strong> A Bass DI and a mic'd bass amp do not just differ by a flat time delay; the speaker cabinet, crossover, and preamp shift low frequencies differently than mids. Nudging samples aligns the dominant band, yet an all-pass phase rotator or subtle EQ can still change how the low end sums.</li>
+    <li><strong>Aligning everything on a drum kit is not always desirable:</strong> Shifting a snare close mic to match overheads changes its timing against kick, tom, and room mics. Natural arrival times between close mics, overheads, and rooms create depth and front-to-back size. Check raw vs aligned inside the full drum bus, not just soloed.</li>
+    <li><strong>Moving sources change delay continuously:</strong> A vocalist or acoustic guitarist leaning toward and away from two mics changes path-length difference beat by beat. A single static sample offset cannot track movement.</li>
+    <li><strong>Heavy distortion, modulation, or dense reverb lowers correlation:</strong> Fuzz pedals, chorus, spring reverb, or distant ambient mics alter the waveform enough that correlation meters become unreliable. When the meter reads low confidence, audition polarity and delay by ear.</li>
+  </ul>
+</section>
+
+<!-- FAQ -->
+<section class="block prose" id="faq">
+  <h2 class="label-h">questions</h2>
+  <h2>Frequently asked questions</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <h3 class="faq-q">What is the difference between polarity and phase?</h3>
+      <p class="faq-a">Polarity is an instantaneous electrical flip (0&deg; or 180&deg;) that inverts positive and negative voltage across every frequency at once with zero time delay. Phase depends on time and frequency: a fixed arrival delay shifts every frequency by a different phase angle, producing alternating comb-filter peaks and notches.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Are my WAV files uploaded to a server?</h3>
+      <p class="faq-a">No. All WAV header parsing, zero-phase bandpass filtering, GCC-PHAT correlation, and Web Audio playback run locally inside your browser. Audio files never leave your computer, and no accounts, tracking cookies, or analytics scripts are loaded.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Why do I need an instrument preset instead of broadband correlation?</h3>
+      <p class="faq-a">On real multi-mic drum recordings, bright hi-hat or cymbal bleed can be louder in the highs than the drum body and arrives at a completely different sample lag. Instrument presets (such as Snare 120-1000 Hz or Kick 35-400 Hz) strip out-of-band bleed without introducing filter phase shift so the detector locks onto the instrument itself.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Does static sample delay fix every phase issue?</h3>
+      <p class="faq-a">No. Static sample alignment corrects a single flat time delay and polarity flip. Speaker cabinets, amp circuits, crossovers, and resonant drum heads shift phase unevenly across frequency, and swaying players change path distance continuously. Treat the measured offset as a fast starting point and judge the final blend by ear in full mix context.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Why does the 3:1 rule sometimes still comb filter in a mix?</h3>
+      <p class="faq-a">In open air, tripling distance drops bleed by about 9.5 dB, keeping comb ripple mild. Reflective walls in live rooms raise the bleed floor, and pushing a room mic fader up or compressing it heavily brings its level back toward the close mic, restoring deep comb notches.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CALM TAPETOWN ROUTING -->
+<section class="block" aria-labelledby="studio-heading">
+  <div class="routing-box">
+    <h2 class="routing-lead" id="studio-heading">Built at Tapetown Studio. Working on live multitracks or an upcoming mix?</h2>
+    <div class="routing-grid">
+      <div class="routing-card">
+        <div class="routing-name">Rasmus Bredvig</div>
+        <div class="routing-role">Producer and mixing engineer</div>
+        <p class="small">Raw, live, indie rock, post-punk, shoegaze, alternative, and live albums.</p>
+        <div class="routing-links">
+          <a href="https://www.tapetownstudio.com/online-mixing">Online mixing</a>
+          <a href="https://www.tapetownstudio.com/live-recording-mixing">Live album mixing</a>
+          <a href="https://www.tapetownstudio.com/rasmus-bredvig">Profile</a>
+        </div>
+      </div>
+      <div class="routing-card">
+        <div class="routing-name">Gustav Scheel</div>
+        <div class="routing-role">Mixing and mastering engineer</div>
+        <p class="small">Indie folk, Americana, indie pop, alternative mixing, and dynamic mastering.</p>
+        <div class="routing-links">
+          <a href="https://www.tapetownstudio.com/folk-country-mixing">Folk &amp; Americana mixing</a>
+          <a href="https://www.tapetownstudio.com/online-mastering">Online mastering</a>
+          <a href="https://www.tapetownstudio.com/gustav-scheel">Profile</a>
+        </div>
+      </div>
+    </div>
+    <p class="small muted">Every Tapetown project is quoted individually in DKK, EUR, or USD after hearing a rough mix. Mastering is handled in-house (Gustav Scheel), and with Emil Thomsen at ET Mastering.</p>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-links">
+    <a href="https://www.tapetownstudio.com/">Tapetown Studio</a>
+    <a href="https://prep.tapetownstudio.com/">Pre-Flight Checker</a>
+    <a href="https://sessions.tapetownstudio.com/">Sessions</a>
+    <a href="https://indielabels.tapetownstudio.com/">Indie Label Directory</a>
+    <a href="https://vinylpressing.tapetownstudio.com/">Vinyl Pressing Directory</a>
+    <a href="https://cassetteduplication.tapetownstudio.com/">Cassette Duplication Directory</a>
+    <a href="https://github.com/Tapetown-Audio/phase-lab">GitHub (MIT)</a>
+    <a href="https://thereserve.dk/">The Reserve (2027)</a>
+  </div>
+  <p>Made by <a href="https://www.tapetownstudio.com/">Tapetown Studio</a>: mix studio in central Aarhus (open and operating), recording studio on Djursland, and <a href="https://thereserve.dk/">The Reserve</a> at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport), opening in 2027.</p>
+</footer>
+
+</div>
+</div>
+</body>
+</html>

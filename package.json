@@ -1,0 +1,13 @@
+{
+  "name": "phase-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-dependency multi-mic bleed, comb-filter geometry, and real-WAV GCC-PHAT phase alignment engine (@tapetown-audio/phase-lab) and browser workbench by Tapetown Studio.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test packages/core/test/phase-lab.test.js",
+    "benchmark": "node packages/core/test/benchmark.mjs",
+    "build": "node site/build.mjs",
+    "dev": "node site/build.mjs && python3 -m http.server 8790 --directory site/public"
+  }
+}

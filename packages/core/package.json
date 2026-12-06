@@ -1,0 +1,54 @@
+{
+  "name": "@tapetown-audio/phase-lab",
+  "version": "1.0.0",
+  "description": "Zero-dependency DSP and acoustics library for multi-mic bleed geometry, comb-filter modeling, and real-WAV GCC-PHAT phase and delay analysis.",
+  "author": {
+    "name": "Tapetown Studio (Rasmus Bredvig & Gustav Scheel)",
+    "url": "https://www.tapetownstudio.com/"
+  },
+  "contributors": [
+    {
+      "name": "Rasmus Bredvig",
+      "url": "https://www.tapetownstudio.com/rasmus-bredvig"
+    },
+    {
+      "name": "Gustav Scheel",
+      "url": "https://www.tapetownstudio.com/gustav-scheel"
+    }
+  ],
+  "homepage": "https://phase.tapetownstudio.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tapetown-Audio/phase-lab.git",
+    "directory": "packages/core"
+  },
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src/"
+  ],
+  "scripts": {
+    "test": "node --test test/phase-lab.test.js",
+    "benchmark": "node test/benchmark.mjs"
+  },
+  "keywords": [
+    "audio",
+    "dsp",
+    "fft",
+    "gcc-phat",
+    "phase-alignment",
+    "comb-filter",
+    "acoustics",
+    "wav",
+    "recording",
+    "mixing"
+  ],
+  "license": "MIT"
+}
