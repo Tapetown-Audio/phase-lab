@@ -655,17 +655,29 @@ input[type="range"] {
 .site-foot {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   padding-top: 18px;
   border-top: 1px dashed var(--rule);
   font-size: 13px;
   color: var(--muted);
 }
+.foot-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.foot-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--muted);
+}
 .foot-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 18px;
+  gap: 4px 16px;
 }
+.foot-links a[aria-current="page"] { color: var(--bright); text-decoration: none; }
 
 [hidden] { display: none !important; }
 

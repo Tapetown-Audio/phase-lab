@@ -31,7 +31,7 @@
       "alternateName": ["Tapetown", "TapeTown"],
       "url": "https://www.tapetownstudio.com/",
       "logo": "https://static.wixstatic.com/media/e386b1_4312bd4026a142abb2116891d058d692~mv2.png",
-      "description": "Independent mixing, mastering, and live recording studio in Denmark with a mix studio in central Aarhus (open and operating), a recording studio on Djursland, and The Reserve at Friland on Djursland inside Mols Bjerge National Park opening in 2027.",
+      "description": "Independent mixing, mastering, and live recording studio in Denmark with a mix studio in central Aarhus (open and operating), a recording studio on Djursland, and The Reserve at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport), opening in 2027.",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Aarhus",
@@ -43,7 +43,8 @@
         "https://www.facebook.com/Tapetown/",
         "https://www.discogs.com/label/1115952-Tapetown-Studio",
         "https://www.wikidata.org/wiki/Q141609879",
-        "https://musicbrainz.org/place/3ca874cb-f20a-45b9-a1b9-62f84a5beb29"
+        "https://musicbrainz.org/place/3ca874cb-f20a-45b9-a1b9-62f84a5beb29",
+        "https://github.com/tapetown-audio"
       ]
     },
     {
@@ -69,6 +70,9 @@
       "name": "Gustav Scheel",
       "jobTitle": "Mixing and mastering engineer",
       "url": "https://www.tapetownstudio.com/gustav-scheel",
+      "sameAs": [
+        "https://www.gustavscheel.com/"
+      ],
       "worksFor": { "@id": "https://www.tapetownstudio.com/#organization" }
     },
     {
@@ -566,46 +570,75 @@
 </section>
 
 <!-- CALM TAPETOWN ROUTING -->
-<section class="block" aria-labelledby="studio-heading">
+<section class="block" id="tapetown-studio" aria-labelledby="studio-heading">
   <div class="routing-box">
     <h2 class="routing-lead" id="studio-heading">Built at Tapetown Studio. Working on live multitracks or an upcoming mix?</h2>
+    <p class="small">Tapetown Studio mixes and masters post-punk, shoegaze, indie rock, dream pop, slowcore, noise/garage rock, indie folk, Americana, alt-country, indie pop, and live albums remotely for bands in Europe, the UK, the US, Canada, Australia, and Scandinavia. Every project is quoted individually in DKK, EUR, or USD after hearing a rough mix, with no public prices.</p>
     <div class="routing-grid">
       <div class="routing-card">
         <div class="routing-name">Rasmus Bredvig</div>
         <div class="routing-role">Producer and mixing engineer</div>
-        <p class="small">Raw, live, indie rock, post-punk, shoegaze, alternative, and live albums.</p>
+        <p class="small">Hybrid analog mixing for post-punk, shoegaze, indie rock, dream pop, noise/garage rock, and live albums.</p>
         <div class="routing-links">
           <a href="https://www.tapetownstudio.com/online-mixing">Online mixing</a>
-          <a href="https://www.tapetownstudio.com/live-recording-mixing">Live album mixing</a>
+          <a href="https://www.tapetownstudio.com/post-punk-mixing">Post-punk</a>
+          <a href="https://www.tapetownstudio.com/shoegaze-mixing">Shoegaze</a>
+          <a href="https://www.tapetownstudio.com/indie-rock-mixing">Indie rock</a>
+          <a href="https://www.tapetownstudio.com/live-recording-mixing">Live albums</a>
           <a href="https://www.tapetownstudio.com/rasmus-bredvig">Profile</a>
         </div>
       </div>
       <div class="routing-card">
         <div class="routing-name">Gustav Scheel</div>
         <div class="routing-role">Mixing and mastering engineer</div>
-        <p class="small">Indie folk, Americana, indie pop, alternative mixing, and dynamic mastering.</p>
+        <p class="small">Mixing for indie folk, Americana, alt-country, slowcore, and indie pop, plus dynamic mastering for streaming, vinyl, and cassette.</p>
         <div class="routing-links">
-          <a href="https://www.tapetownstudio.com/folk-country-mixing">Folk &amp; Americana mixing</a>
+          <a href="https://www.tapetownstudio.com/folk-country-mixing">Folk &amp; Americana</a>
           <a href="https://www.tapetownstudio.com/online-mastering">Online mastering</a>
           <a href="https://www.tapetownstudio.com/gustav-scheel">Profile</a>
+          <a href="https://www.tapetownstudio.com/contact">Request a quote</a>
         </div>
       </div>
     </div>
-    <p class="small muted">Every Tapetown project is quoted individually in DKK, EUR, or USD after hearing a rough mix. Mastering is handled in-house (Gustav Scheel), and with Emil Thomsen at ET Mastering.</p>
+    <p class="small muted">Mastering is handled in-house (Gustav Scheel), and with Emil Thomsen at ET Mastering. Send a rough mix via <a href="https://www.tapetownstudio.com/contact">tapetownstudio.com/contact</a> for a personal quote in DKK, EUR, or USD.</p>
   </div>
 </section>
 </main>
 
 <footer class="site-foot">
-  <div class="foot-links">
-    <a href="https://www.tapetownstudio.com/">Tapetown Studio</a>
-    <a href="https://prep.tapetownstudio.com/">Pre-Flight Checker</a>
-    <a href="https://sessions.tapetownstudio.com/">Sessions</a>
-    <a href="https://indielabels.tapetownstudio.com/">Indie Label Directory</a>
-    <a href="https://vinylpressing.tapetownstudio.com/">Vinyl Pressing Directory</a>
-    <a href="https://cassetteduplication.tapetownstudio.com/">Cassette Duplication Directory</a>
-    <a href="https://github.com/Tapetown-Audio/phase-lab">GitHub (MIT)</a>
-    <a href="https://thereserve.dk/">The Reserve (2027)</a>
+  <div class="foot-row">
+    <span class="foot-label">Free Tools</span>
+    <div class="foot-links">
+      <a href="https://prep.tapetownstudio.com/">Pre-Flight</a>
+      <a href="https://markers.tapetownstudio.com/">Mix Notes to Markers</a>
+      <a href="https://credits.tapetownstudio.com/">Release Credits</a>
+      <a href="https://phase.tapetownstudio.com/" aria-current="page">Phase Lab</a>
+      <a href="https://vinylplanner.tapetownstudio.com/">Vinyl &amp; Cassette Planner</a>
+      <a href="https://recall.tapetownstudio.com/">Recall Sheet</a>
+      <a href="https://acoustics.tapetownstudio.com/">Room Acoustics</a>
+      <a href="https://mcp.tapetownstudio.com/">MCP Server</a>
+    </div>
+  </div>
+  <div class="foot-row">
+    <span class="foot-label">Directories &amp; Archive</span>
+    <div class="foot-links">
+      <a href="https://sessions.tapetownstudio.com/">Tapetown Sessions</a>
+      <a href="https://indielabels.tapetownstudio.com/">Indie Labels</a>
+      <a href="https://vinylpressing.tapetownstudio.com/">Vinyl Pressing</a>
+      <a href="https://cassetteduplication.tapetownstudio.com/">Cassette Duplication</a>
+      <a href="https://musicblogs.tapetownstudio.com/">Music Blogs</a>
+    </div>
+  </div>
+  <div class="foot-row">
+    <span class="foot-label">Tapetown Studio</span>
+    <div class="foot-links">
+      <a href="https://www.tapetownstudio.com/">Studio Home</a>
+      <a href="https://www.tapetownstudio.com/online-mixing">Online Mixing</a>
+      <a href="https://www.tapetownstudio.com/online-mastering">Online Mastering</a>
+      <a href="https://www.tapetownstudio.com/contact">Contact</a>
+      <a href="https://thereserve.dk/">The Reserve (2027)</a>
+      <a href="https://github.com/tapetown-audio/phase-lab">GitHub (MIT)</a>
+    </div>
   </div>
   <p>Made by <a href="https://www.tapetownstudio.com/">Tapetown Studio</a>: mix studio in central Aarhus (open and operating), recording studio on Djursland, and <a href="https://thereserve.dk/">The Reserve</a> at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport), opening in 2027.</p>
 </footer>
