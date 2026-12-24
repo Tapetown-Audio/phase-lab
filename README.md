@@ -1,5 +1,7 @@
 # phase-lab (`@tapetown-audio/phase-lab`)
 
+Phase Lab measures the delay and polarity between two recordings of the same source, such as snare top and bottom, kick in and out, or bass DI and amp. Use it at [phase.tapetownstudio.com](https://phase.tapetownstudio.com/).
+
 Zero-dependency JavaScript (ESM + TypeScript definitions) DSP and acoustics library for multi-mic studio phase alignment, 2D mic-placement bleed geometry, and comb-filter modeling.
 
 Built at [Tapetown Studio](https://www.tapetownstudio.com/) in Aarhus, Denmark (Rasmus Bredvig, producer and mixing engineer; Gustav Scheel, mixing and mastering engineer). Released under the MIT License.
