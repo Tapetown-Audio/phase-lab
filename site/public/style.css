@@ -687,7 +687,8 @@ input[type="range"] {
   h1.intro { font-size: 23px; }
   .wav-grid { grid-template-columns: 1fr; }
   .routing-grid { grid-template-columns: 1fr; }
-  .readout-row { grid-template-columns: 1fr; gap: 2px; }
+  .readout-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .readout-val .num { white-space: normal; }
   .band-tag { margin-left: 0; width: 100%; }
 }
 
